@@ -25,10 +25,14 @@ All of it is attached to the HTML report (`playwright-report/`) and saved in `te
 
 ## Run locally
 
+Local runs use the **Google Chrome installed on your computer** (no browser download needed).
+This also works on older macOS versions (e.g. macOS 13), where Playwright's bundled Chromium
+is not supported. CI uses Playwright's bundled Chromium.
+
 ```bash
 npm install
-npx playwright install chromium
-npm test              # all tests
+npm test              # all tests (in your installed Google Chrome)
+PW_CHANNEL=chromium npm test   # use Playwright's bundled Chromium instead (run `npx playwright install chromium` first)
 npm run test:smoke    # only @smoke
 npm run test:headed   # watch the browser
 npm run test:ui       # Playwright UI mode

@@ -33,7 +33,13 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // Locally, use the Google Chrome installed on the machine (no browser download,
+        // works on older macOS versions where Playwright's bundled Chromium is unsupported).
+        // In CI, use Playwright's bundled Chromium. Override with PW_CHANNEL=chromium|chrome|msedge.
+        channel: process.env.PW_CHANNEL ?? (isCI ? undefined : 'chrome'),
+      },
     },
   ],
 });
