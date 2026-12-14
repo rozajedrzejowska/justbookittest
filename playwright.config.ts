@@ -35,10 +35,10 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        // Locally, use the Google Chrome installed on the machine (no browser download,
-        // works on older macOS versions where Playwright's bundled Chromium is unsupported).
-        // In CI, use Playwright's bundled Chromium. Override with PW_CHANNEL=chromium|chrome|msedge.
-        channel: process.env.PW_CHANNEL ?? (isCI ? undefined : 'chrome'),
+        // Bundled Chromium by default. Playwright is pinned to 1.61.x in package.json:
+        // it is the last release whose Chromium supports macOS 13 (Ventura).
+        // Set PW_CHANNEL=chrome to run in the locally installed Google Chrome instead.
+        channel: process.env.PW_CHANNEL || undefined,
       },
     },
   ],
